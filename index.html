@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saat koleksiyonu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#121413;--mut:#62665f;--line:#e4e4df;--card:#f6f6f3;--acc:#1f4d3a;--wa:#1f8f4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:34px 0 8px}
+h1{font:500 clamp(34px,8vw,52px)/1.05 "Bodoni Moda",Georgia,serif;margin:0 0 10px}
+.lead{color:var(--mut);margin:0 0 16px;max-width:60ch}
+.lead a{color:inherit}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;border-radius:28px;padding:0 22px;min-height:50px;font-size:16px}
+.wa svg{width:22px;height:22px;fill:#fff;flex:none}
+h3{font:500 28px/1.15 "Bodoni Moda",Georgia,serif;margin:34px 0 2px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 16px}
+.bar h3{margin:0;flex:1 1 100%}
+select{font:500 15px "Hanken Grotesk",sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+article{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+article.fir{outline:2px solid var(--acc)}
+.ph{aspect-ratio:1;background:#e9e9e5;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badges{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}.badge.t{background:#8a5a12}
+.badge{background:var(--acc);color:#fff;font-weight:600;font-size:13px;border-radius:20px;padding:4px 11px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.brand{color:var(--acc);font-weight:600;font-size:14px}
+h2{font:500 22px/1.15 "Bodoni Moda",Georgia,serif;margin:0}
+.ref{color:var(--mut);font-size:14px}
+.feat{font-size:14px;color:var(--ink);margin-top:2px}
+.price{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;color:var(--mut);font-size:15px}
+.price em{font-style:normal;font-weight:600;color:var(--acc)}
+.price b{color:var(--ink);font:600 23px "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price b i{font-style:normal;font-weight:500;font-size:.75em;color:var(--mut);margin-right:3px}
+.mkt{font-size:13.5px;color:var(--mut)}
+.mkt b{color:var(--acc)}
+.ask{margin-top:10px;display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--wa);font-weight:600;text-decoration:none;font-size:15px}
+.ask svg{width:18px;height:18px;fill:var(--wa)}
+.float{position:fixed;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:5}
+.float svg{width:32px;height:32px;fill:#fff}
+footer{padding:0 0 40px}
+@media(max-width:640px){
+ header{padding:24px 0 4px}
+ .lead{font-size:15px;margin:0}
+ h3{font-size:24px;margin-top:26px}
+ .bar{margin:28px 0 12px;gap:8px}
+ select{flex:1 1 40%;min-height:42px;font-size:14px;padding:0 8px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ article{cursor:pointer}
+ .badges{left:6px;top:6px;gap:4px}.badge{font-size:11px;padding:3px 8px}
+ .body{padding:9px 10px 11px;gap:2px}
+ .brand{font-size:12px}
+ h2{font-size:16px}
+ .ref{font-size:12px;line-height:1.35}
+ .feat{display:none}
+ .price{padding-top:7px;font-size:12px;flex-wrap:wrap}
+ .price b{font-size:17px}
+ .mkt{font-size:11.5px;line-height:1.35}
+ article.open{grid-column:1/-1}
+ article.open .feat{display:block;font-size:14px}
+ article.open h2{font-size:21px}
+ article.open .price b{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Saat koleksiyonu</h1>
+  <p class="lead">Patek Philippe, F.P. Journe, Audemars Piguet, Rolex, Cartier ve diğer markalardan seçilmiş saatler. <a href="en/">English</a></p>
+</header>
+<section id="trend"><h3>Öne çıkanlar</h3><p class="sub">Çok aranan modeller ve piyasa fiyatının altında sunduğumuz saatler</p><div class="grid" id="g0"></div></section>
+<div class="bar"><h3>Tüm saatler <span id="n" class="sub"></span></h3>
+  <select id="sirala" aria-label="sort"><option value="hi">Fiyat: yüksekten düşüğe</option><option value="lo">Fiyat: düşükten yükseğe</option></select>
+  <select id="marka" aria-label="brand"></select>
+</div>
+<div class="grid" id="g2"></div>
+</div>
+<script>
+{
+const W=[
+ {b:"F.P. Journe",m:"Octa Calendrier",r:"Platin, 38 mm",i:"octa-calendrier-pt.jpg",p:399000,o:0,f:["Altın rengi kadran", "Yıllık takvim: büyük tarih, gün, ay", "Yeşil timsah kayış · 2007"]},
+ {b:"F.P. Journe",m:"Élégante Le Restaurant",r:"Titanyum · Sınırlı seri",i:"fpj-elegante-restaurant.jpg",p:645000,o:0,f:["Kırmızı kadran", "Le Restaurant özel serisi", "2025, sıfır"]},
+ {b:"Cartier",m:"Tank à Guichets",r:"WGTA0236 · Platin · 200 adet sınırlı",i:"cartier-tank-guichets.jpg",p:119000,t:1,o:1,pz:140000,pl:0,f:["Atlayan saat, pencereli dakika", "Bordo timsah kayış", "2026, sıfır, tam set"]},
+ {b:"Cartier",m:"Tank Asymétrique Large",r:"WHTA0023 · Platin iskelet · 60 adet sınırlı",i:"cartier-tank-asymetrique.jpg",p:145000,o:0,f:["İskelet kadran", "Bordo timsah kayış", "60 adet sınırlı · 2025"]},
+ {b:"Cartier",m:"Cloche de Cartier",r:"WHCC0005 · Platin iskelet · 60 adet sınırlı",i:"cartier-cloche.jpg",p:149000,t:1,o:1,pz:158000,pl:0,f:["İskelet kadran, Roma rakamları", "Bordo timsah kayış", "60 adet sınırlı · 2025"]},
+ {b:"Patek Philippe",m:"Calatrava Pilot Travel Time",r:"5924G-010 · 18K beyaz altın",i:"patek-5924g-yeni.jpg",p:57000,o:1,pz:76000,pl:1,f:["Haki kadran, çift saat dilimi", "Flyback kronograf", "2026, sıfır"]},
+ {b:"Rolex",m:"Cosmograph Daytona",r:"116505 · 18K Everose altın",i:"rolex-116505-rainbow.jpg",p:52000,o:0,f:["Siyah kadran", "Gökkuşağı bezel ve pırlantalar sonradan takılmış (orijinal değil)", "2020, tam set"]},
+ {b:"Patek Philippe",m:"Calatrava Kol Düğmesi",r:"18K rose altın",i:"patek-kol-dugmesi.jpg",p:4000,o:1,pz:7000,pl:1,f:["Calatrava haçı", "18K rose altın", "Sıfır, kutulu"]},
+ {b:"Audemars Piguet",m:"Code 11.59 Flying Tourbillon",r:"26396QT · Seramik ve çelik, 41 mm",i:"ap-code-1159-kirmizi.jpg",p:168000,o:0,f:["Meteorit kadran, Doğu Arap rakamları", "Kırmızı kumaş kayış", "2024, yeni gibi"]},
+ {b:"Vacheron Constantin",m:"Overseas",r:"2305V/100A-B170 · Çelik, 35 mm",i:"vc-overseas-2305v.jpg",p:21500,o:1,pz:29600,pl:1,f:["Mavi kadran, pırlanta bezel", "Çelik bilezik ve ek timsah kayış", "2022, tam set"]},
+ {b:"F.P. Journe",m:"Chronomètre Souverain Dubai Edition",r:"Platin, 40 mm · 99 adet sınırlı",i:"souverain-dubai-pt.jpg",p:419000,o:0,f:["Yeşil kadran", "99 adet sınırlı butik serisi", "2022"]},
+ {b:"H. Moser & Cie.",m:"Pioneer Retrograde Seconds",r:"3250-1200 · Çelik, 42,8 mm",i:"moser-pioneer-3250.jpg",p:21500,o:1,pz:23700,pl:1,f:["Gece mavisi fumé kadran", "Geri sıçrayan saniye", "Kutu ve garanti kartı (Temmuz 2026)"]},
+ {b:"Gerald Charles",m:"Maestro GC Sport Tennis",r:"Titanyum · 250 adet sınırlı",i:"gc-sport-tennis.jpg",p:20000,o:1,pz:23800,pl:1,f:["Beyaz grenli kadran", "Koyu titanyum kasa, beyaz kauçuk kayış", "250 adet sınırlı, sertifikalı"]},
+ {b:"Gerald Charles",m:"Maestro GC Sport Gemset",r:"Titanyum · Mavi safir bezel",i:"gc-sport-safir.jpg",p:20000,o:0,f:["Royal blue güneş ışını kadran", "52 mavi safir taşlı bezel", "Katalog dışı model, sertifikalı (Mayıs 2025)"]},
+ {b:"Krayon",m:"Anyday",r:"39 mm",i:"krayon-anyday.jpg",p:149000,o:0,f:["Mavi desenli kadran", "Mekanik ajanda: seçilen günü işaretler", "2026, sıfır"]},
+ {b:"F.P. Journe",m:"Octa Divine",r:"Platin, 40 mm",i:"octa-divine-pt.jpg",p:315000,o:0,f:["Gümüş kadran, büyük tarih", "Ay fazı, güç rezervi", "Bordo timsah kayış · 2010"]},
+ {b:"F.P. Journe",m:"Tourbillon Souverain",r:"Platin · Ruthenium kadran",i:"tourbillon-souverain-ru.jpg",p:1780000,o:0,f:["Ruthenium kadran", "Tourbillon ve remontoir d'égalité", "99 adet sınırlı"]},
+ {b:"Breguet",m:"Tradition Seconde Rétrograde",r:"7097BR/G1/9WU · 18K rose altın, 40 mm",i:"breguet-7097br.jpg",p:24000,o:0,f:["Açık mekanizmalı kadran", "Geri sıçrayan saniye", "2022, tam set"]},
+ {b:"Rolex",m:"Cosmograph Daytona",r:"126500LN · Çelik, 40 mm",i:"rolex-daytona-126500ln.jpg",p:32000,t:1,o:1,pz:34000,pl:0,f:["Siyah kadran, siyah seramik bezel","Oyster bilezik","Kutu ve garanti kartı (Aralık 2026)"]},
+ {b:"Audemars Piguet",m:"Code 11.59 Flying Tourbillon",r:"26396QT · Seramik ve çelik, 41 mm",i:"ap-code-1159.jpg",p:200000,o:0,f:["Meteorit kadran, Doğu Arap rakamları","Otomatik uçan tourbillon","30 adet sınırlı üretim"]},
+ {b:"F.P. Journe",m:"Centigraphe Sport",r:"Titanyum kasa",i:"centigraphe-sport.jpg",p:475000,o:0,f:["Kronograf, 1/100 saniye","Kauçuk kayış","Kutulu"]},
+ {b:"F.P. Journe",m:"Élégante 48 mm",r:"Titalyt titanyum kasa",i:"elegante-48.jpg",p:160000,o:0,f:["Beyaz kadran, küçük saniye","Turuncu kauçuk kayış","Elektro-mekanik, uzun pil ömrü"]},
+ {b:"F.P. Journe",m:"Octa Lune",r:"40 mm",i:"octa-lune-platin.jpg",p:270000,o:0,f:["Gümüş guilloche kadran","Büyük tarih, ay fazı, 120 saat rezerv","Siyah timsah kayış"]},
+ {b:"F.P. Journe",m:"Octa Lune",r:"Gri kadran",i:"octa-lune-bordo.jpg",p:270000,o:0,f:["Büyük tarih, ay fazı","120 saat güç rezervi","Bordo timsah kayış"]},
+ {b:"F.P. Journe",m:"Chronomètre Souverain",r:"40 mm · 18K kırmızı altın",i:"souverain-rg.jpg",p:182000,t:1,o:0,f:["Gümüş guilloche kadran","Kurmalı, güç rezervi göstergesi","Kutu ve garanti kartı (2021)"]},
+ {b:"Patek Philippe",m:"Aquanaut Kronograf",r:"5968G-001 · 18K beyaz altın",i:"aquanaut-5968g.jpg",p:158000,t:1,o:0,f:["Mavi kadran, flyback kronograf","Mavi tropical kayış","42,2 mm"]},
+ {b:"Patek Philippe",m:"Nautilus Yıllık Takvim",r:"5726/1A · Çelik",i:"nautilus-5726.jpg",p:115000,t:1,o:1,pz:135000,pl:0,f:["Gün, ay, tarih, ay fazı","Çelik bilezik","Kutulu"]},
+ {b:"Patek Philippe",m:"Aquanaut Jumbo",r:"5168G-010 · 18K beyaz altın",i:"aquanaut-5168g.jpg",p:102000,t:1,o:0,f:["Haki kadran, tarih","Haki tropical kayış","Kutu ve sertifika"]},
+ {b:"Patek Philippe",m:"Calatrava Pilot Travel Time Kronograf",r:"5924G-010 · 18K beyaz altın",i:"calatrava-5924g.jpg",p:74000,o:0,f:["Haki kadran, çift saat dilimi","Flyback kronograf","Eskitme yeşil deri kayış"]},
+ {b:"Patek Philippe",m:"Golden Ellipse",r:"5738/1R-001 · 18K rose altın",i:"golden-ellipse-5738r.jpg",p:81000,o:1,f:["Abanoz siyahı sunburst kadran","18K rose altın örgü bilezik","Kutulu"]},
+ {b:"Rolex",m:"Day-Date 40",r:"228206 · Platin",i:"rolex-228206.jpg",p:76000,t:1,o:0,f:["Buz mavisi kadran, Roma rakamları","President bilezik","Kutu ve garanti kartı"]},
+ {b:"Richard Mille",m:"Otomatik, büyük tarih",r:"Titanyum kasa",i:"rm-ti.jpg",p:155000,t:1,o:0,f:["İskelet kadran","Mavi kumaş kayış","Kutulu"]}
+];
+const LOC='tr-TR';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=n=>n.toLocaleString(LOC);
+function card(w,f){
+ const P=w.pz?Math.round((w.pz-w.p)/w.pz*100):0;
+ return `<article class="${f?'fir':''}"><div class="ph">${w.i?`<img src="img/${esc(w.i)}" alt="${esc(w.b+' '+w.m)}" loading="lazy" style="object-position:${w.pos||'50% 50%'}">`:'<div style="display:grid;place-items:center;height:100%;color:#7b7f78">Fotoğraf yakında</div>'}<div class="badges">${w.t?'<span class="badge t">Çok aranan</span>':''}${P?`<span class="badge">%${P} daha uygun</span>`:''}</div></div>
+ <div class="body"><div class="brand">${esc(w.b)}</div><h2>${esc(w.m)}</h2><div class="ref">${esc(w.r)}</div><div class="feat">${esc(w.f.join(' · '))}</div>
+ <div class="price"><span>${w.o?'<em>Özel fiyat</em>':'Fiyat'}</span><b><i>$</i>${usd(w.p)}</b></div>
+ ${w.pz?`<div class="mkt">${w.pl?'Mağaza fiyatı':'Piyasa'} <s>$${usd(w.pz)}</s> · <b>%${P} daha uygun</b></div>`:''}
+ </div></article>`;
+}
+// öncelik: 1) çok aranan + indirimli, 2) indirimli (yüksek indirim önce), 3) çok aranan (pahalı önce)
+const ind=w=>w.pz?(w.pz-w.p)/w.pz:0,grp=w=>w.t&&w.pz?0:w.pz?1:2;
+const T=W.filter(w=>w.t||w.pz).sort((a,b)=>grp(a)-grp(b)||(grp(a)<2?ind(b)-ind(a):0)||b.p-a.p);
+document.getElementById('g0').innerHTML=T.map(w=>card(w,1)).join('');if(!T.length)document.getElementById('trend').hidden=true;
+const S=document.getElementById('sirala'),M=document.getElementById('marka');
+M.innerHTML='<option value="">Tüm markalar</option>'+[...new Set(W.map(w=>w.b))].sort().map(b=>`<option>${esc(b)}</option>`).join('');
+function draw(){
+ const L=W.filter(w=>!M.value||w.b===M.value).sort((a,b)=>S.value==='lo'?a.p-b.p:b.p-a.p);
+ document.getElementById('g2').innerHTML=L.map(w=>card(w,0)).join('');
+ document.getElementById('n').textContent='('+L.length+' saat)';
+}
+S.onchange=draw;M.onchange=draw;draw();
+document.addEventListener('click',e=>{const a=e.target.closest('article');if(a&&innerWidth<=640){a.classList.toggle('open');if(a.classList.contains('open'))a.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+}
+</script>
+</body>
+</html>
